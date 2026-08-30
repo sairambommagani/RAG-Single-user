@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG Query Console</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="shell__header">
+      <div class="shell__title">
+        <span class="shell__mark">RAG</span>
+        <h1>Query Console</h1>
+      </div>
+      <p class="shell__subtitle">Multi-query retrieval &middot; Pinecone multi-tenancy &middot; faithfulness-gated selection</p>
+    </header>
+
+    <form id="query-form" class="query-form">
+      <div class="field">
+        <label for="user-id">User ID</label>
+        <input type="text" id="user-id" name="user-id" value="demo_user" required>
+      </div>
+      <div class="field field--grow">
+        <label for="question">Question</label>
+        <input type="text" id="question" name="question" placeholder="Ask something about the corpus…" required>
+      </div>
+      <button type="submit" id="submit-btn">Ask</button>
+    </form>
+
+    <div id="status" class="status" hidden></div>
+
+    <section id="results" class="results" hidden>
+      <div class="best-answer">
+        <span class="best-answer__label">Best answer</span>
+        <p id="best-answer-text"></p>
+      </div>
+
+      <h2 class="candidates-heading">All candidates</h2>
+      <div id="candidates" class="candidates"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

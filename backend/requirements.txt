@@ -1,0 +1,8 @@
+sentence-transformers
+transformers
+torch
+pinecone
+fastapi
+uvicorn[standard]
+pydantic
+pytest
